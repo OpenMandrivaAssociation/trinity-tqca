@@ -26,6 +26,7 @@ License:	GPLv2+
 
 Source0:		https://mirror.ppa.trinitydesktop.org/trinity/releases/R%{version}/main/dependencies/%{tarball_name}-%{version}.tar.xz
 Source1:		trinity-tqca-rpmlintrc
+Patch0:		trinity-tqca-14.1.6-openssl4.patch
 
 BuildSystem:    cmake
 

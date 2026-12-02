@@ -1,0 +1,21 @@
+--- a/src/tls/tqca-tls.cpp
++++ b/src/tls/tqca-tls.cpp
+@@ -66,6 +66,9 @@
+ 	EVP_CIPHER *loctype = &type;
+ 	if(keysize != -1)
+ 		type.key_len = keysize;
++#elif OPENSSL_VERSION_NUMBER >= 0x40000000L
++	const EVP_CIPHER *loctype = _type;
++	Q_UNUSED(keysize)
+ #else
+ 	EVP_CIPHER *loctype = EVP_CIPHER_meth_dup(_type);
+ 	Q_UNUSED(keysize)
+@@ -79,7 +82,7 @@
+ 		ip = (unsigned char *)i.data();
+ 	}
+ 	int res = EVP_BytesToKey(loctype, EVP_sha1(), (unsigned char *)salt.data(), (unsigned char *)data.data(), data.size(), 1, kp, ip);
+-#if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
++#if OPENSSL_VERSION_NUMBER >= 0x10100000L && OPENSSL_VERSION_NUMBER < 0x40000000L && !defined(LIBRESSL_VERSION_NUMBER)
+ 	EVP_CIPHER_meth_free(loctype);
+ #endif
+ 	if (!res)
